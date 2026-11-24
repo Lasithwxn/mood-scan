@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.9
+numpy>=1.26,<3
+# Pinned to the version the model was trained/pickled with (see docs/MODEL.md)
+scikit-learn==1.6.1
+joblib>=1.4
+# WavLM encoder (CPU build of torch is installed in the Dockerfile)
+transformers>=4.44,<5
+torch>=2.2
