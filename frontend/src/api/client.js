@@ -1,7 +1,9 @@
-export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000").replace(/\/$/, "");
+export const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 /** Wake a sleeping backend (free hosts pause idle servers). Never throws. */
 export async function warmUp() {
+  if (!API_URL) return null;
+
   try {
     const res = await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(60000) });
     return res.ok ? await res.json() : null;
@@ -11,6 +13,10 @@ export async function warmUp() {
 }
 
 export async function analyzeFile(file, { signal } = {}) {
+  if (!API_URL) {
+    throw new Error("Analysis server URL is not configured. Set VITE_API_URL and redeploy the frontend.");
+  }
+
   const body = new FormData();
   body.append("file", file, file.name || "recording.webm");
 
