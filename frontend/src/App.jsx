@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import Hero from "./components/Hero.jsx";
 import Uploader from "./components/Uploader.jsx";
 import Analyzing from "./components/Analyzing.jsx";
@@ -59,6 +60,7 @@ export default function App() {
       <footer className="footer">
         Mood Scan is an educational project, not a medical device, and cannot diagnose any condition.
       </footer>
+      <Analytics />
     </div>
   );
 }
